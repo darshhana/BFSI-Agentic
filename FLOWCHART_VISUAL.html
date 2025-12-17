@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Flowchart - Tata Capital Loan Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1E3A8A;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .step {
+            background: white;
+            border: 3px solid #1E3A8A;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .step.start {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+        .step.phase {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-color: #f5576c;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 15px;
+        }
+        .step.process {
+            background: #E3F2FD;
+            border-color: #2196F3;
+        }
+        .step.decision {
+            background: #FFF3E0;
+            border-color: #FF9800;
+            border-radius: 50px;
+            min-width: 200px;
+        }
+        .step.success {
+            background: #E8F5E9;
+            border-color: #4CAF50;
+        }
+        .step.error {
+            background: #FFEBEE;
+            border-color: #F44336;
+        }
+        .step.end {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: #1E3A8A;
+            border-color: #43e97b;
+            font-weight: bold;
+        }
+        .arrow {
+            font-size: 30px;
+            color: #1E3A8A;
+        }
+        .arrow.branch {
+            font-size: 20px;
+            color: #666;
+        }
+        .branch-container {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .branch-path {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .branch-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: bold;
+        }
+        .phase-container {
+            border: 2px dashed #1E3A8A;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            background: #f8f9fa;
+        }
+        .phase-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1E3A8A;
+            margin-bottom: 20px;
+        }
+        .step h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .step p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .step ul {
+            text-align: left;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        .step li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Complete System Flowchart</h1>
+        <div class="subtitle">Tata Capital Agentic AI Loan Assistant - End-to-End Flow</div>
+
+        <div class="flow-container">
+            <!-- Start -->
+            <div class="step start">
+                <h3>🚀 START</h3>
+                <p>User Arrives at Platform</p>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <div class="step process">
+                <h3>User Opens Chat Interface</h3>
+                <p>Flutter App / Web</p>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <div class="step process">
+                <h3>Create/Retrieve Session</h3>
+                <ul>
+                    <li>Generate Session ID</li>
+                    <li>Link Customer ID</li>
+                    <li>Initialize State: "initial"</li>
+                </ul>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <div class="step process">
+                <h3>User Sends First Message</h3>
+                <p>e.g., "I need a loan"</p>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <!-- Phase 1: Sales -->
+            <div class="phase-container">
+                <div class="phase-title">PHASE 1: SALES NEGOTIATION</div>
+                
+                <div class="step process">
+                    <h3>Master Agent Receives Message</h3>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>Intent Detection</h3>
+                    <ul>
+                        <li>AI-based analysis</li>
+                        <li>Keyword matching</li>
+                        <li>Context understanding</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>Route to SALES AGENT</h3>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>Sales Agent Activated</h3>
+                    <ul>
+                        <li>Extract loan amount</li>
+                        <li>Call Offer Mart Service</li>
+                        <li>Get pre-approved limit</li>
+                        <li>Calculate EMI</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>Generate AI Response</h3>
+                    <p>Present loan terms & EMI calculations</p>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step decision">
+                    <h3>User Responds</h3>
+                </div>
+
+                <div class="branch-container">
+                    <div class="branch-path">
+                        <div class="branch-label">YES / Proceed</div>
+                        <div class="step success">
+                            <p>User agrees</p>
+                        </div>
+                    </div>
+                    <div class="branch-path">
+                        <div class="branch-label">NO / Negotiate</div>
+                        <div class="step process">
+                            <p>Continue Sales</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <!-- Phase 2: Verification -->
+            <div class="phase-container">
+                <div class="phase-title">PHASE 2: KYC VERIFICATION</div>
+                
+                <div class="step process">
+                    <h3>Verification Agent Activated</h3>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>Call CRM Service</h3>
+                    <ul>
+                        <li>verify_kyc(customer_id)</li>
+                        <li>Check phone verification</li>
+                        <li>Check address verification</li>
+                        <li>Check document status</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step decision">
+                    <h3>KYC Check</h3>
+                </div>
+
+                <div class="branch-container">
+                    <div class="branch-path">
+                        <div class="branch-label">Verified ✅</div>
+                        <div class="step success">
+                            <p>KYC Verified</p>
+                        </div>
+                    </div>
+                    <div class="branch-path">
+                        <div class="branch-label">Failed ❌</div>
+                        <div class="step error">
+                            <p>Request Additional Info</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>Auto-trigger Underwriting</h3>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <!-- Phase 3: Underwriting -->
+            <div class="phase-container">
+                <div class="phase-title">PHASE 3: UNDERWRITING & APPROVAL</div>
+                
+                <div class="step process">
+                    <h3>Underwriting Agent Activated</h3>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>Call Credit Bureau Service</h3>
+                    <ul>
+                        <li>get_credit_score()</li>
+                        <li>Get credit history</li>
+                        <li>Get pre-approved limit</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>Evaluate Eligibility</h3>
+                    <ul>
+                        <li>Check credit score (≥700)</li>
+                        <li>Check loan amount limits</li>
+                        <li>Apply business rules</li>
+                    </ul>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step decision">
+                    <h3>Approval Decision</h3>
+                </div>
+
+                <div class="branch-container">
+                    <div class="branch-path">
+                        <div class="branch-label">APPROVED ✅</div>
+                        <div class="step success">
+                            <p>Create Application</p>
+                        </div>
+                        <div class="arrow branch">⬇️</div>
+                        <div class="step process">
+                            <p>Generate Sanction Letter</p>
+                        </div>
+                    </div>
+                    <div class="branch-path">
+                        <div class="branch-label">REJECTED ❌</div>
+                        <div class="step error">
+                            <p>Send Rejection Message</p>
+                        </div>
+                        <div class="arrow branch">⬇️</div>
+                        <div class="step end">
+                            <p>END: Rejection Flow</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <!-- Phase 4: Sanction -->
+            <div class="phase-container">
+                <div class="phase-title">PHASE 4: SANCTION LETTER</div>
+                
+                <div class="step process">
+                    <h3>User Requests Sanction Letter</h3>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>Generate/Retrieve PDF</h3>
+                    <p>Check if exists, generate if needed</p>
+                </div>
+
+                <div class="arrow">⬇️</div>
+
+                <div class="step process">
+                    <h3>User Downloads PDF</h3>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️</div>
+
+            <!-- End -->
+            <div class="step end">
+                <h3>✅ END</h3>
+                <p>Successful Loan Approval</p>
+                <ul>
+                    <li>Application complete</li>
+                    <li>Sanction letter generated</li>
+                    <li>User can proceed</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+

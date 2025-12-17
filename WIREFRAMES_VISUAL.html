@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframes - Tata Capital Loan Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        h1 {
+            color: #1E3A8A;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        .screen {
+            border: 3px solid #1E3A8A;
+            border-radius: 15px;
+            padding: 30px;
+            background: #f8f9fa;
+            margin: 20px 0;
+        }
+        .screen-title {
+            background: #1E3A8A;
+            color: white;
+            padding: 15px;
+            margin: -30px -30px 20px -30px;
+            border-radius: 12px 12px 0 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .phone-frame {
+            max-width: 400px;
+            margin: 0 auto;
+            border: 8px solid #333;
+            border-radius: 25px;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .phone-header {
+            background: #1E3A8A;
+            color: white;
+            padding: 15px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        .chat-bubble {
+            margin: 15px 0;
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .bubble-left {
+            background: #E5E7EB;
+            border-bottom-left-radius: 4px;
+            margin-right: auto;
+        }
+        .bubble-right {
+            background: #1E3A8A;
+            color: white;
+            border-bottom-right-radius: 4px;
+            margin-left: auto;
+            text-align: right;
+        }
+        .bubble-time {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .chat-input {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 0 0 15px 15px;
+        }
+        .input-field {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #1E3A8A;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .status-approved {
+            background: #10B981;
+            color: white;
+        }
+        .amount-display {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1E3A8A;
+            text-align: center;
+            padding: 20px;
+            background: #E3F2FD;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .progress-bar {
+            background: #E5E7EB;
+            border-radius: 10px;
+            height: 8px;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            background: #10B981;
+            height: 100%;
+            border-radius: 10px;
+            width: 60%;
+        }
+        .upload-area {
+            border: 3px dashed #1E3A8A;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9fa;
+            margin: 20px 0;
+        }
+        .icon-large {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .btn-large {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen 1: Chat Interface -->
+    <div class="container">
+        <h1>Wireframe Slide 1: Chat Interface</h1>
+        <div class="subtitle">Main Conversation Screen</div>
+        
+        <div class="phone-frame">
+            <div class="phone-header">
+                Tata Capital | Personal Loan Assistant
+            </div>
+            <div style="padding: 15px; min-height: 500px; background: #f9f9f9;">
+                <div class="chat-bubble bubble-left">
+                    <strong>🤖 Tata Capital Assistant</strong><br>
+                    Hello! I'm your personal loan assistant. How can I help you today?
+                    <div class="bubble-time">10:30 AM</div>
+                </div>
+                
+                <div class="chat-bubble bubble-right">
+                    I need a personal loan of ₹5 lakhs
+                    <div class="bubble-time">10:31 AM</div>
+                </div>
+                
+                <div class="chat-bubble bubble-left">
+                    <strong>🤖 Tata Capital Assistant</strong><br>
+                    Great! I'd be happy to help you with a personal loan.<br><br>
+                    I can see you have a pre-approved limit of ₹6,00,000.<br><br>
+                    What loan amount are you looking for? I can offer you:<br>
+                    • Interest rates starting from 11.5%<br>
+                    • Flexible tenure options: 12, 24, 36, 48, or 60 months<br>
+                    • Quick approval process
+                    <div class="bubble-time">10:31 AM</div>
+                </div>
+                
+                <div class="chat-bubble bubble-right">
+                    ₹5,00,000 for 36 months
+                    <div class="bubble-time">10:32 AM</div>
+                </div>
+                
+                <div class="chat-bubble bubble-left">
+                    <strong>🤖 Tata Capital Assistant</strong><br>
+                    Perfect! I can offer you ₹5,00,000 at 12.5% interest rate.<br><br>
+                    <div class="card" style="margin: 10px 0;">
+                        <strong>📊 Your Loan Details:</strong><br>
+                        Loan Amount: ₹5,00,000<br>
+                        Interest Rate: 12.5%<br>
+                        Tenure: 36 months<br>
+                        EMI: ₹16,750 per month<br>
+                        Total Interest: ₹1,03,000
+                    </div>
+                    Does this work for you? If yes, I'll proceed with verification and approval.
+                    <div class="bubble-time">10:32 AM</div>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div style="text-align: center; font-size: 12px; color: #666;">
+                        Progress: 60% | Current Step: Verification in progress...
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <button class="btn">📎</button>
+                <input type="text" class="input-field" placeholder="Type a message...">
+                <button class="btn">📤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Loan Details -->
+    <div class="container">
+        <h1>Wireframe Slide 2: Loan Details & Status</h1>
+        <div class="subtitle">Application Information Screen</div>
+        
+        <div class="phone-frame">
+            <div class="phone-header">
+                ← Back | Loan Application Details
+            </div>
+            <div style="padding: 20px;">
+                <div style="text-align: center; margin: 20px 0;">
+                    <div class="status-badge status-approved">✅ APPROVED</div>
+                </div>
+                
+                <div class="card">
+                    <div style="text-align: center; font-size: 12px; color: #666; margin-bottom: 5px;">
+                        Application ID
+                    </div>
+                    <div style="text-align: center; font-weight: bold;">
+                        APP_20250115_ABC12345
+                    </div>
+                    <div style="text-align: center; font-size: 12px; color: #666; margin-top: 5px;">
+                        Status: Approved | Approval Type: Instant
+                    </div>
+                </div>
+                
+                <div class="amount-display">
+                    ₹5,00,000
+                </div>
+                
+                <div class="card">
+                    <strong>📊 Loan Details</strong>
+                    <div class="detail-row">
+                        <span>Interest Rate:</span>
+                        <span><strong>12.5%</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Tenure:</span>
+                        <span><strong>36 months</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>EMI:</span>
+                        <span><strong>₹16,750/month</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Total Interest:</span>
+                        <span><strong>₹1,03,000</strong></span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <strong>📈 Credit Information</strong>
+                    <div class="detail-row">
+                        <span>Credit Score:</span>
+                        <span><strong>780 (Excellent)</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Pre-approved Limit:</span>
+                        <span><strong>₹6,00,000</strong></span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <strong>📋 Workflow Progress</strong>
+                    <div style="margin-top: 10px;">
+                        <div style="margin: 8px 0;">✅ Sales Negotiation [Completed]</div>
+                        <div style="margin: 8px 0;">✅ KYC Verification [Completed]</div>
+                        <div style="margin: 8px 0;">✅ Credit Evaluation [Completed]</div>
+                        <div style="margin: 8px 0;">✅ Underwriting [Completed]</div>
+                        <div style="margin: 8px 0;">✅ Sanction Letter [Generated]</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-large" style="width: 100%; margin-top: 20px;">
+                    📄 Download Sanction Letter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: File Upload -->
+    <div class="container">
+        <h1>Wireframe Slide 3: File Upload Screen</h1>
+        <div class="subtitle">Document Upload Interface</div>
+        
+        <div class="phone-frame">
+            <div class="phone-header">
+                ← Back | Upload Salary Slip
+            </div>
+            <div style="padding: 20px;">
+                <div class="upload-area">
+                    <div class="icon-large">📄 📎</div>
+                    <div style="font-weight: bold; margin-top: 10px;">Upload Document</div>
+                </div>
+                
+                <div class="card">
+                    <strong>📋 Instructions</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Upload your latest salary slip</li>
+                        <li>Supported formats: PDF, JPG, PNG</li>
+                        <li>Maximum file size: 10 MB</li>
+                        <li>Ensure document is clear and readable</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <strong>📎 Selected File</strong>
+                    <div style="margin-top: 10px; padding: 15px; background: #f0f0f0; border-radius: 8px;">
+                        <div style="font-weight: bold;">📄 salary_slip_jan_2025.pdf</div>
+                        <div style="font-size: 12px; color: #666; margin-top: 5px;">Size: 2.3 MB</div>
+                        <div style="margin-top: 10px;">
+                            <button class="btn" style="margin-right: 10px; padding: 8px 15px;">🗑️ Remove</button>
+                            <button class="btn" style="padding: 8px 15px;">👁️ Preview</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <strong>⏳ Upload Progress</strong>
+                    <div class="progress-bar" style="margin-top: 10px;">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div style="text-align: center; font-size: 12px; color: #666; margin-top: 5px;">
+                        60% - Uploading...
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <strong>✅ Extracted Data</strong>
+                    <div class="detail-row">
+                        <span>Monthly Salary:</span>
+                        <span><strong>₹40,000</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Extraction Status:</span>
+                        <span><strong>Success</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Verified:</span>
+                        <span><strong>✅</strong></span>
+                    </div>
+                </div>
+                
+                <div class="grid-2" style="margin-top: 20px;">
+                    <button class="btn btn-large">📤 Upload File</button>
+                    <button class="btn btn-large">✅ Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 4: Approval Status -->
+    <div class="container">
+        <h1>Wireframe Slide 4: Approval Status Screen</h1>
+        <div class="subtitle">Application Result Display</div>
+        
+        <div class="phone-frame">
+            <div class="phone-header">
+                ← Back | Application Status
+            </div>
+            <div style="padding: 20px; text-align: center;">
+                <div style="font-size: 64px; margin: 20px 0;">🎉</div>
+                <h2 style="color: #10B981; margin-bottom: 10px;">CONGRATULATIONS!</h2>
+                <p style="font-size: 18px; margin-bottom: 30px;">Your loan has been APPROVED!</p>
+                
+                <div class="card">
+                    <strong>📊 Approval Summary</strong>
+                    <div class="detail-row">
+                        <span>Application ID:</span>
+                        <span style="font-size: 11px;">APP_20250115_ABC12345</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Approved Amount:</span>
+                        <span><strong>₹5,00,000</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Interest Rate:</span>
+                        <span><strong>12.5%</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Tenure:</span>
+                        <span><strong>36 months</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>EMI:</span>
+                        <span><strong>₹16,750/month</strong></span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Approval Type:</span>
+                        <span><strong>Instant</strong></span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <strong>📄 Sanction Letter</strong>
+                    <p style="margin: 15px 0;">Your sanction letter has been generated.</p>
+                    <button class="btn btn-large" style="width: 100%;">
+                        📥 Download Sanction Letter
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <strong>📋 Next Steps</strong>
+                    <ul style="text-align: left; margin-top: 10px; padding-left: 20px;">
+                        <li>Review your sanction letter</li>
+                        <li>Accept the loan terms</li>
+                        <li>Complete KYC verification (if pending)</li>
+                        <li>Sign the loan agreement</li>
+                        <li>Funds will be disbursed within 24-48 hours</li>
+                    </ul>
+                </div>
+                
+                <div class="grid-2" style="margin-top: 20px;">
+                    <button class="btn btn-large">💬 Continue Chat</button>
+                    <button class="btn btn-large">📊 View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+

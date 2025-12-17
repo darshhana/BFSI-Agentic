@@ -1,0 +1,427 @@
+# Architecture Diagrams
+## BFSI Tata Capital - Personal Loan Sales Assistant
+
+These ASCII diagrams can be used in presentations or converted to visual diagrams.
+
+---
+
+## Diagram 1: High-Level System Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                    Mobile Application                                │
+│                  (React Native / Flutter)                            │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │              Chat Interface UI                                │  │
+│  │  • Message bubbles                                            │  │
+│  │  • File upload (salary slip)                                  │  │
+│  │  • Loan details display                                       │  │
+│  │  • Status indicators                                          │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+└────────────────────────────┬────────────────────────────────────────┘
+                             │
+                             │ HTTPS/REST API
+                             │
+┌────────────────────────────▼────────────────────────────────────────┐
+│              Backend API Gateway                                     │
+│              (Node.js / Python FastAPI)                              │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │         Master Agent (Orchestrator)                          │  │
+│  │  • Conversation management                                    │  │
+│  │  • Agent coordination                                         │  │
+│  │  • Workflow orchestration                                     │  │
+│  │  • State management                                           │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                      │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐             │
+│  │ Sales Agent  │  │ Verification │  │Underwriting  │             │
+│  │              │  │    Agent     │  │    Agent      │             │
+│  │ • Negotiate  │  │ • KYC Check  │  │ • Credit     │             │
+│  │   terms      │  │ • Phone/Addr │  │   Score      │             │
+│  │ • Discuss    │  │ • Validation │  │ • Eligibility│             │
+│  │   needs      │  │              │  │ • Approval    │             │
+│  └──────────────┘  └──────────────┘  └──────────────┘             │
+│                                                                      │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │      Sanction Letter Generator Agent                         │  │
+│  │  • PDF generation                                             │  │
+│  │  • Document formatting                                        │  │
+│  │  • File storage                                               │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+└────────────────────────────┬────────────────────────────────────────┘
+                             │
+        ┌────────────────────┼────────────────────┐
+        │                    │                    │
+┌───────▼──────┐   ┌─────────▼─────────┐  ┌─────▼──────┐
+│  CRM Server  │   │  Credit Bureau    │  │ Offer Mart │
+│  (Mock API)  │   │    (Mock API)     │  │ (Mock API) │
+│              │   │                   │  │            │
+│ • KYC Data   │   │ • Credit Scores   │  │ • Pre-     │
+│ • Customer   │   │ • Credit History  │  │   approved │
+│   Details    │   │ • Score: 0-900    │  │   Limits   │
+│ • Phone/Addr │   │                   │  │ • Interest │
+│              │   │                   │  │   Rates   │
+└──────────────┘   └───────────────────┘  └────────────┘
+```
+
+---
+
+## Diagram 2: Agent Orchestration Flow
+
+```
+                    START
+                      │
+                      ▼
+        ┌─────────────────────────┐
+        │  Master Agent Greets    │
+        │  Customer               │
+        └────────────┬────────────┘
+                     │
+                     ▼
+        ┌─────────────────────────┐
+        │  Identify Customer      │
+        │  Intent & Needs         │
+        └────────────┬────────────┘
+                     │
+                     ▼
+        ┌─────────────────────────┐
+        │  Trigger Sales Agent    │
+        │  • Discuss amount       │
+        │  • Negotiate terms      │
+        │  • Interest rate        │
+        └────────────┬────────────┘
+                     │
+                     ▼
+        ┌─────────────────────────┐
+        │  Trigger Verification   │
+        │  Agent                  │
+        │  • Fetch CRM data       │
+        │  • Verify phone         │
+        │  • Verify address       │
+        └────────────┬────────────┘
+                     │
+                     ▼
+        ┌─────────────────────────┐
+        │  Trigger Underwriting   │
+        │  Agent                  │
+        │  • Fetch credit score   │
+        │  • Check pre-approved   │
+        │  • Evaluate eligibility │
+        └────────────┬────────────┘
+                     │
+        ┌────────────┴────────────┐
+        │                         │
+        ▼                         ▼
+┌───────────────┐        ┌───────────────┐
+│ Amount ≤      │        │ Amount >      │
+│ Pre-approved  │        │ Pre-approved  │
+└───────┬───────┘        └───────┬───────┘
+        │                        │
+        ▼                        ▼
+┌───────────────┐        ┌───────────────┐
+│ Instant       │        │ Check: ≤ 2×   │
+│ Approval      │        │ Pre-approved? │
+└───────┬───────┘        └───────┬───────┘
+        │                        │
+        │            ┌───────────┴───────────┐
+        │            │                       │
+        │            ▼                       ▼
+        │    ┌───────────────┐      ┌───────────────┐
+        │    │ Request       │      │ Reject        │
+        │    │ Salary Slip   │      │ Application   │
+        │    └───────┬───────┘      └───────┬───────┘
+        │            │                       │
+        │            ▼                       │
+        │    ┌───────────────┐               │
+        │    │ Validate EMI  │               │
+        │    │ ≤ 50% Salary  │               │
+        │    └───────┬───────┘               │
+        │            │                       │
+        │    ┌───────┴───────┐               │
+        │    │               │               │
+        │    ▼               ▼               ▼
+        │ ┌─────────┐   ┌─────────┐   ┌─────────┐
+        │ │ Approve │   │ Reject  │   │ Reject  │
+        │ └────┬────┘   └────┬────┘   └────┬────┘
+        │      │            │              │
+        └──────┴────────────┴──────────────┘
+                     │
+                     ▼
+        ┌─────────────────────────┐
+        │  If Approved:           │
+        │  Trigger Sanction       │
+        │  Letter Generator       │
+        │  • Generate PDF         │
+        │  • Store file           │
+        │  • Send to customer     │
+        └────────────┬────────────┘
+                     │
+                     ▼
+        ┌─────────────────────────┐
+        │  End Conversation       │
+        │  • Thank customer       │
+        │  • Provide next steps    │
+        └─────────────────────────┘
+                     │
+                     ▼
+                    END
+```
+
+---
+
+## Diagram 3: State Machine
+
+```
+┌─────────────────┐
+│ INITIAL_GREETING│
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│SALES_NEGOTIATION│
+└────────┬────────┘
+         │
+         ▼
+┌──────────────────────┐
+│VERIFICATION_IN_PROGRESS│
+└────────┬─────────────┘
+         │
+         ▼
+┌──────────────────────┐
+│UNDERWRITING_IN_PROGRESS│
+└────────┬──────────────┘
+         │
+    ┌────┴────┐
+    │         │
+    ▼         ▼
+┌─────────┐ ┌──────────────┐
+│APPROVED │ │SALARY_SLIP_  │
+│         │ │PENDING       │
+└────┬────┘ └──────┬───────┘
+     │             │
+     │             ▼
+     │      ┌──────────────┐
+     │      │APPROVED      │
+     │      │(after slip)  │
+     │      └──────┬───────┘
+     │             │
+     └─────┬───────┘
+           │
+           ▼
+┌──────────────────────┐
+│SANCTION_LETTER_      │
+│GENERATED             │
+└────────┬─────────────┘
+         │
+         ▼
+┌──────────────────────┐
+│CONVERSATION_ENDED    │
+└──────────────────────┘
+
+Alternative Path:
+┌──────────────────────┐
+│UNDERWRITING_IN_PROGRESS│
+└────────┬──────────────┘
+         │
+         ▼
+┌──────────────────────┐
+│REJECTED              │
+└────────┬─────────────┘
+         │
+         ▼
+┌──────────────────────┐
+│CONVERSATION_ENDED    │
+└──────────────────────┘
+```
+
+---
+
+## Diagram 4: Data Flow
+
+```
+Customer Input
+     │
+     ▼
+┌─────────────────┐
+│  Mobile App     │
+│  (User Input)   │
+└────────┬────────┘
+         │
+         │ HTTP Request
+         ▼
+┌─────────────────┐
+│  API Gateway    │
+│  (Route to      │
+│   Master Agent) │
+└────────┬────────┘
+         │
+         │ Task Assignment
+         ▼
+┌─────────────────┐
+│  Master Agent   │
+│  (Orchestrator) │
+└────────┬────────┘
+         │
+    ┌────┴────┐
+    │         │
+    ▼         ▼
+┌─────────┐ ┌──────────────┐
+│ Worker  │ │ Worker       │
+│ Agent 1 │ │ Agent 2      │
+└────┬────┘ └──────┬───────┘
+     │             │
+     │ External API Calls
+     ▼             ▼
+┌─────────┐   ┌──────────────┐
+│ CRM     │   │ Credit      │
+│ Server  │   │ Bureau      │
+└────┬────┘   └──────┬───────┘
+     │               │
+     │ Response      │ Response
+     ▼               ▼
+┌─────────────────────────┐
+│  Master Agent           │
+│  (Aggregates Results)   │
+└────────────┬────────────┘
+             │
+             │ Formatted Response
+             ▼
+┌─────────────────────────┐
+│  Mobile App             │
+│  (Display to User)      │
+└─────────────────────────┘
+```
+
+---
+
+## Diagram 5: Component Interaction
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Mobile Application                       │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐    │
+│  │ Chat Screen  │  │ Loan Details │  │ File Upload  │    │
+│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘    │
+│         │                 │                  │             │
+│         └─────────────────┼──────────────────┘             │
+│                           │                                │
+│                  ┌────────▼────────┐                       │
+│                  │  API Client     │                       │
+│                  │  (Axios/Fetch)  │                       │
+│                  └────────┬────────┘                       │
+└───────────────────────────┼────────────────────────────────┘
+                            │
+                            │ REST API
+                            │
+┌───────────────────────────▼────────────────────────────────┐
+│                    Backend Services                        │
+│  ┌──────────────────────────────────────────────────────┐ │
+│  │              Master Agent Service                    │ │
+│  │  ┌──────────────┐  ┌──────────────┐                │ │
+│  │  │ Conversation │  │ Workflow      │                │ │
+│  │  │ Manager      │  │ Orchestrator  │                │ │
+│  │  └──────────────┘  └──────────────┘                │ │
+│  └──────────────────────────────────────────────────────┘ │
+│                                                            │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │ Sales        │  │ Verification │  │ Underwriting  │  │
+│  │ Agent        │  │ Agent        │  │ Agent         │  │
+│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘  │
+│         │                 │                  │           │
+│         └─────────────────┼──────────────────┘           │
+│                           │                              │
+│                  ┌────────▼────────┐                     │
+│                  │  Sanction       │                     │
+│                  │  Letter Gen     │                     │
+│                  └────────┬────────┘                     │
+└───────────────────────────┼──────────────────────────────┘
+                            │
+        ┌───────────────────┼───────────────────┐
+        │                   │                   │
+        ▼                   ▼                   ▼
+┌──────────────┐   ┌──────────────┐   ┌──────────────┐
+│  PostgreSQL  │   │  Redis       │   │  File        │
+│  Database    │   │  Cache       │   │  Storage     │
+└──────────────┘   └──────────────┘   └──────────────┘
+```
+
+---
+
+## Diagram 6: Approval Decision Tree
+
+```
+                    Start Underwriting
+                           │
+                           ▼
+              ┌────────────────────────┐
+              │  Fetch Credit Score    │
+              └────────────┬───────────┘
+                           │
+              ┌────────────▼────────────┐
+              │  Credit Score < 700?    │
+              └────────────┬────────────┘
+                           │
+              ┌────────────┴────────────┐
+              │                         │
+              ▼ YES                     ▼ NO
+      ┌──────────────┐        ┌──────────────────┐
+      │   REJECT     │        │ Fetch Pre-       │
+      │              │        │ approved Limit   │
+      └──────────────┘        └────────┬─────────┘
+                                       │
+                          ┌────────────▼────────────┐
+                          │ Amount ≤ Pre-approved?  │
+                          └────────────┬────────────┘
+                                       │
+                          ┌────────────┴────────────┐
+                          │                         │
+                          ▼ YES                     ▼ NO
+                  ┌──────────────┐        ┌──────────────────┐
+                  │ INSTANT      │        │ Amount ≤ 2×       │
+                  │ APPROVAL     │        │ Pre-approved?     │
+                  └──────────────┘        └────────┬──────────┘
+                                                    │
+                                        ┌───────────┴───────────┐
+                                        │                       │
+                                        ▼ YES                   ▼ NO
+                                ┌──────────────┐      ┌──────────────┐
+                                │ Request      │      │   REJECT     │
+                                │ Salary Slip  │      │              │
+                                └──────┬───────┘      └──────────────┘
+                                       │
+                                       ▼
+                              ┌──────────────┐
+                              │ Validate     │
+                              │ EMI ≤ 50%    │
+                              │ Salary?      │
+                              └──────┬───────┘
+                                     │
+                          ┌──────────┴──────────┐
+                          │                      │
+                          ▼ YES                  ▼ NO
+                  ┌──────────────┐      ┌──────────────┐
+                  │   APPROVE    │      │   REJECT     │
+                  └──────────────┘      └──────────────┘
+```
+
+---
+
+## Usage Instructions
+
+1. Copy these diagrams into presentation tools (PowerPoint, Keynote, Figma)
+2. Convert ASCII to visual diagrams using tools like:
+   - ASCIIFlow (https://asciiflow.com/)
+   - Draw.io / diagrams.net
+   - Mermaid (for code-based diagrams)
+3. Use color coding:
+   - Green: Approved/Success
+   - Red: Rejected/Error
+   - Yellow: Pending/Warning
+   - Blue: Information/Process
+4. Add icons and images to make them more visual
+
+---
+
+**Document Version**: 1.0  
+**Last Updated**: March 2024
+
